@@ -82,7 +82,9 @@ export default function Map() {
     // We do this because Leaflet requires 'window' which doesn't exist on server
     const initializeMap = async () => {
       // Import Leaflet dynamically
-      const L = await import('leaflet');
+      // We need .default because Leaflet uses a default export
+      const leafletModule = await import('leaflet');
+      const L = leafletModule.default;
       leafletRef.current = L;
 
       // Import Leaflet CSS
