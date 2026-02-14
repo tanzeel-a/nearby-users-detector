@@ -1,0 +1,146 @@
+/* ============================================
+   GLOBALS.CSS - Global styles for the entire app
+   ============================================
+   This file is imported in layout.js and applies to ALL pages
+   It's the place for CSS reset, variables, and base styles
+*/
+
+/* -------- CSS RESET --------
+   Remove default browser styles for consistency
+   '*' selector applies to ALL elements */
+* {
+  margin: 0;
+  padding: 0;
+  /* box-sizing: border-box makes width/height include padding and border
+     This makes sizing elements much more predictable */
+  box-sizing: border-box;
+}
+
+/* -------- BODY STYLES --------
+   Base styles for the page */
+body {
+  /* System font stack - uses the user's OS default font
+     This looks native on every device and loads instantly */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Dark theme colors */
+  background-color: #1a1a2e;  /* Dark blue background */
+  color: #eee;                 /* Light gray text */
+
+  /* min-height: 100vh ensures the body fills at least the full screen height
+     'vh' = viewport height (100vh = 100% of screen height) */
+  min-height: 100vh;
+}
+
+/* -------- MAIN CONTAINER --------
+   Centers content and limits width on large screens */
+.container {
+  max-width: 800px;           /* Don't get wider than 800 pixels */
+  margin: 0 auto;             /* Center horizontally (equal left/right margins) */
+  padding: 20px;              /* Space inside the container */
+}
+
+/* -------- HEADINGS -------- */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;          /* rem = relative to root font size (usually 16px) */
+}
+
+/* -------- STATUS MESSAGE BOX -------- */
+.status {
+  background: #16213e;        /* Slightly lighter blue than body */
+  padding: 15px;
+  border-radius: 8px;         /* Rounded corners */
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* -------- CONTROL PANEL --------
+   Contains the radius input and refresh button */
+.controls {
+  display: flex;              /* Flexbox for easy alignment */
+  gap: 10px;                  /* Space between flex items */
+  margin-bottom: 20px;
+  flex-wrap: wrap;            /* Wrap to next line on small screens */
+}
+
+/* -------- LABELS -------- */
+label {
+  display: flex;
+  align-items: center;        /* Vertically center label text with input */
+  gap: 5px;
+}
+
+/* -------- INPUT FIELDS -------- */
+input[type="number"] {
+  padding: 10px;
+  border: 1px solid #444;
+  border-radius: 5px;
+  background: #0f0f23;        /* Very dark blue */
+  color: #fff;
+  width: 150px;
+}
+
+/* -------- BUTTONS -------- */
+button {
+  padding: 10px 20px;
+  background: #e94560;        /* Red/pink accent color */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;            /* Hand cursor on hover */
+  font-weight: bold;
+}
+
+/* Button hover state - slightly lighter when mouse hovers */
+button:hover {
+  background: #ff6b6b;
+}
+
+/* Disabled button - grayed out and not clickable */
+button:disabled {
+  background: #666;
+  cursor: not-allowed;
+}
+
+/* -------- MAP CONTAINER -------- */
+.map-container {
+  height: 400px;              /* Fixed height for the map */
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;           /* Hide any overflow from the map */
+}
+
+/* -------- USER LIST -------- */
+.user-list {
+  background: #16213e;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+/* Individual user card in the list */
+.user-card {
+  background: #0f0f23;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;  /* Push items to opposite ends */
+}
+
+/* Distance text styling */
+.distance {
+  color: #4ecca3;             /* Green accent for distance */
+}
+
+/* -------- LOADING SPINNER -------- */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  background: #16213e;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
